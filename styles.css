@@ -1153,3 +1153,49 @@ body,
      hebben een minimumbreedte. */
   min-width: 0;
 }
+
+/* ================================================================
+   Flitsen (flits= in de link): het woord staat er niet. De knop met
+   het oogje toont het even; daarna verdwijnt het weer. Het woord en
+   de knop liggen op dezelfde plaats, zodat er niets verspringt.
+   ================================================================ */
+.flash-area {
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.flash-area > * {
+  grid-area: 1 / 1;
+}
+.flash-area .copy-word {
+  margin: 0;
+  visibility: hidden;
+}
+.flash-area.is-flashing .copy-word {
+  visibility: visible;
+}
+.flash-area.is-flashing .flash-btn {
+  visibility: hidden;
+}
+.flash-btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--teal);
+  cursor: pointer;
+}
+.flash-btn:hover {
+  border-color: var(--teal);
+}
+.flash-btn .icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.8;
+}
+.full-view .dictation > .flash-area {
+  justify-self: center;
+}

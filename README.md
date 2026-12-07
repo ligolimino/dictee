@@ -27,6 +27,14 @@ Publiceer en test deze repository eerst. Vervang daarna de bestaande links in
 Genially. Verwijder de oude gecombineerde repository pas wanneer alle vervangen
 links op pc, Android en iPhone werken.
 
+## Woord flitsen
+
+Met `flits=3` in de link (1 tot 5) staat het woord er niet. In de plaats
+staat een knop met een oogje: tikt de cursist erop, dan verschijnt het woord
+3 seconden en verdwijnt het weer. Zo oefent de cursist het woord in het
+hoofd te houden. De knop mag zo vaak als nodig. Werkt in beide weergaven en
+gaat voor `voorbeeld=ja`.
+
 ## Volledige versie
 
 Extra mogelijkheden in de link (alleen samen met `weergave=volledig`):

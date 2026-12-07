@@ -31,6 +31,39 @@
     return Math.min(2, Math.max(0.5, value / 100));
   })();
 
+  // flits=3: het woord is niet zichtbaar. Een knop met een oogje toont
+  // het 3 seconden (1 tot 5), daarna verdwijnt het weer. Zo oefent de
+  // cursist het woord in het hoofd te houden.
+  const FLASH_SECONDS = (() => {
+    const value = Number.parseInt(PAGE_PARAMETERS.get("flits") || "", 10);
+    if (!Number.isFinite(value) || value <= 0) return 0;
+    return Math.min(5, value);
+  })();
+  // Het woord van welke vraag staat nu even zichtbaar (-1 = geen).
+  let flashingQuestion = -1;
+  let flashTimer = null;
+
+  function flashWord() {
+    window.clearTimeout(flashTimer);
+    flashingQuestion = state.currentQuestionIndex;
+    const area = app.querySelector(".flash-area");
+    if (area) {
+      area.classList.add("is-flashing");
+      area.querySelector(".copy-word").setAttribute("aria-hidden", "false");
+    }
+    flashTimer = window.setTimeout(stopFlash, FLASH_SECONDS * 1000);
+  }
+
+  function stopFlash() {
+    window.clearTimeout(flashTimer);
+    flashingQuestion = -1;
+    const area = app.querySelector(".flash-area");
+    if (area) {
+      area.classList.remove("is-flashing");
+      area.querySelector(".copy-word").setAttribute("aria-hidden", "true");
+    }
+  }
+
   const MEDIA = {
     instruction: (PAGE_PARAMETERS.get("instructie") || "").trim(),
     image: (PAGE_PARAMETERS.get("beeld") || "").trim(),
@@ -928,7 +961,12 @@
     app.innerHTML = `${header()}
       <section class="screen dictation">
         ${FULL_VIEW ? `<div class="dictation-media">${instructionBar()}${progress}${listenButton}${image}</div>` : progress}
-        ${showCopyWord ? `<div class="copy-word">${escapeHtml(question.word)}</div>` : ""}
+        ${FLASH_SECONDS
+          ? `<div class="flash-area${flashingQuestion === state.currentQuestionIndex ? " is-flashing" : ""}">
+              <div class="copy-word" aria-hidden="${flashingQuestion === state.currentQuestionIndex ? "false" : "true"}">${escapeHtml(question.word)}</div>
+              <button class="flash-btn" data-action="flash-word" aria-label="Toon het woord even">${icon("eye")}</button>
+            </div>`
+          : showCopyWord ? `<div class="copy-word">${escapeHtml(question.word)}</div>` : ""}
         <div class="word-slots${groups.length > 1 ? " sentence" : ""}">${slots}</div>
         ${feedback}
                 <div class="keyboard ${keyboardMode === "cijfers" ? "numbers" : ""}">
@@ -1261,6 +1299,7 @@
     state.currentQuestionIndex += 1;
     state.typed = "";
     state.result = "";
+    stopFlash();
     dictation();
   }
 
@@ -1528,6 +1567,8 @@
     } else if (action === "booklet") {
       state.mode = "booklet";
       render();
+    } else if (action === "flash-word") {
+      flashWord();
     } else if (action === "speak-word") {
       speakWord(getCurrentQuestion());
     } else if (action === "speak-instruction") {
@@ -1543,6 +1584,7 @@
       goToNextQuestion();
     } else if (action === "restart-dictation") {
       window.clearTimeout(nextQuestionTimer);
+      stopFlash();
       state.currentQuestionIndex = 0;
       state.typed = "";
       state.result = "";
