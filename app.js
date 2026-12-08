@@ -73,7 +73,10 @@
   // Mappen in deze repository voor eigen bestanden.
   const IMAGE_FOLDER = "assets/afbeeldingen/";
   // Eerst de centrale afbeeldingen, daarna die van deze repository.
-  const IMAGE_FOLDERS = ["../assets/afbeeldingen/", IMAGE_FOLDER];
+  // Afbeeldingen uit de methode staan in een privé repository en worden
+  // via Cloudflare online gezet; die komen als tweede plek aan bod.
+  const METHODE_IMAGES = "https://letterlab-beelden.alfacbelimino1.workers.dev/afbeeldingen/";
+  const IMAGE_FOLDERS = ["../assets/afbeeldingen/", METHODE_IMAGES, IMAGE_FOLDER];
 
   // Alle opnames en afbeeldingen staan centraal in de repository 'assets'
   // (ligolimino.github.io/assets/). De oude mappen blijven als tweede kans
